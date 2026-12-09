@@ -30,5 +30,12 @@ resource "aws_ecr_repository" "ecr_repositories" {
       filter_type = image_tag_mutability_exclusion_filter.value.filter_type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+    }
+  }
 }
 

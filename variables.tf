@@ -17,6 +17,8 @@ Optional:
     - image_tag_mutability_exclusion_filter (block):
         - filter (required)
         - filter_type (required)
+    - timeouts (block):
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -37,6 +39,9 @@ EOT
       filter      = string
       filter_type = string
     })))
+    timeouts = optional(object({
+      delete = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
